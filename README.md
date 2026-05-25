@@ -3,6 +3,7 @@
 Protótipo de aplicativo mobile para preenchimento e envio de formulários de vistoria técnica com sincronização resiliente, desenvolvido como projeto da disciplina **Sistemas Mobile** do curso de **Análise e Desenvolvimento de Sistemas** da **Universidade Católica Dom Bosco (UCDB)**.
 
 **Acadêmico:** Lorenzo Mathias Fonseca (RA: 193454)
+
 **Acesso ao protótipo em produção:** https://lorenzomathias.github.io/FormularioSincr/
 
 ---
@@ -172,59 +173,14 @@ No Android Studio, rode em um emulador AVD ou dispositivo físico conectado via 
 4. Se o navegador suportar Background Sync (Chrome/Brave), o Service Worker terá tentado reenviar em segundo plano
 5. Verifique em **Application** → **Service Workers** → botão **Sync** para disparar manualmente o evento
 
-### Seletor de UF e Município com Cache
-
-1. No formulário, clique no campo **UF**
-2. O modal abre com barra de busca — digite "MS" ou "Mato Grosso"
-3. Selecione o estado
-4. Clique em **Município** — a lista é carregada da API do IBGE
-5. Verifique o cache em **Application** → **IndexedDB** → **vistoriaDB** → **municipioCache**
-6. Coloque o app offline e selecione o mesmo estado novamente — os municípios carregam do cache
-
 ---
 
-## Como Fazer o Build de Produção
-
-```bash
-npm run build
-```
-
-Os arquivos gerados ficam na pasta `dist/`.
-
-## Como Fazer o Deploy
-
-```bash
-npm run deploy
-```
-
-Publica automaticamente no GitHub Pages via `gh-pages`.
-
----
-
-## Evidências de Funcionamento
-
-As capturas de tela abaixo comprovam o funcionamento das funcionalidades em ambiente mobile:
-
-| Funcionalidade | Evidência |
-|---|---|
-| Formulário preenchido | `docs/screenshot-formulario.png` |
-| Rascunho salvo no IndexedDB | `docs/screenshot-indexeddb-draft.png` |
-| Fila de pendentes offline | `docs/screenshot-pending.png` |
-| Reenvio automático | `docs/screenshot-network-request.png` |
-| Modal de rascunhos | `docs/screenshot-drafts-modal.png` |
-| Seletor de município | `docs/screenshot-municipio.png` |
-
----
 
 ## Observações Técnicas
 
 - O **Service Worker** requer **HTTPS** em produção. Em desenvolvimento, funciona em `localhost`.
 - A **Background Sync API** é suportada apenas em navegadores baseados em **Chromium** (Chrome, Brave, Edge). No Firefox, o fallback via evento `online` é acionado automaticamente.
-- O endpoint de envio aponta para `https://httpbin.org/post` (servidor de eco para testes). Em produção, substitua `API_URL` em `src/hooks/useVistoriaForm.ts` e `src/sw/sw.ts` pela URL da API real.
-- O cache de municípios tem validade de **7 dias**. Após esse período, uma nova requisição à API do IBGE é feita automaticamente.
+- O endpoint de envio aponta para `https://httpbin.org/post` (servidor de eco para testes). 
 
----
 
-## Licença
 
-Projeto acadêmico desenvolvido para fins educacionais — UCDB, 2026.
