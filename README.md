@@ -2,7 +2,7 @@
 
 Protótipo de aplicativo mobile para preenchimento e envio de formulários de vistoria técnica com sincronização resiliente, desenvolvido como projeto da disciplina **Sistemas Mobile** do curso de **Análise e Desenvolvimento de Sistemas** da **Universidade Católica Dom Bosco (UCDB)**.
 
-**Autor:** Lorenzo Mathias Fonseca (RA: 193454)
+**Acadêmico:** Lorenzo Mathias Fonseca (RA: 193454)
 **Acesso ao protótipo em produção:** https://lorenzomathias.github.io/FormularioSincr/
 
 ---
